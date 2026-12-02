@@ -122,14 +122,25 @@ export async function listMine(user: User, scope: 'upcoming' | 'past') {
 export async function list(filters: {
   facilityId?: string;
   date?: string;
+  from?: string;
+  to?: string;
   userId?: string;
   status?: BookingStatus;
 }) {
   const now = nowLocal();
+  const range =
+    filters.from || filters.to
+      ? {
+          date: {
+            ...(filters.from && { gte: dbDate(filters.from) }),
+            ...(filters.to && { lte: dbDate(filters.to) }),
+          },
+        }
+      : {};
   const where: Prisma.BookingWhereInput = {
     userId: filters.userId,
     ...(filters.facilityId && { unit: { facilityId: filters.facilityId } }),
-    ...(filters.date && { date: dbDate(filters.date) }),
+    ...(filters.date ? { date: dbDate(filters.date) } : range),
   };
   const bookings = await bookingsRepo.list(
     filters.status ? { AND: [where, bookingsRepo.statusWhere(filters.status, now)] } : where,
