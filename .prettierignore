@@ -3,3 +3,5 @@ dist
 apps/api/prisma/migrations
 package-lock.json
 openapi.yaml
+apps/web/cypress/screenshots
+apps/web/cypress/videos
