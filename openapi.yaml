@@ -39,6 +39,8 @@ tags:
     description: Rezervări
   - name: Maintenance
     description: Blocări pentru mentenanță (administrator)
+  - name: Stats
+    description: Statistici de utilizare (administrator)
 security:
   - bearerAuth: []
 
@@ -722,6 +724,41 @@ paths:
         '404':
           $ref: '#/components/responses/NotFound'
 
+  /stats/occupancy:
+    get:
+      tags: [Stats]
+      summary: Grad de ocupare pe baze (administrator)
+      description: |
+        Pentru fiecare bază, între `from` și `to` (inclusiv): rezervări, anulări, minute-persoană
+        rezervate față de capacitatea teoretică (program × locuri pe interval × terenuri × zile),
+        minute pe rol și ora cea mai aglomerată. Mentenanța nu se scade din capacitate.
+        Implicit ultimele 7 zile, maxim 92 de zile.
+      operationId: getOccupancyStats
+      parameters:
+        - name: from
+          in: query
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          schema:
+            type: string
+            format: date
+      responses:
+        '200':
+          description: Statistici pe perioada cerută
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OccupancyStats'
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
 components:
   securitySchemes:
     bearerAuth:
@@ -808,6 +845,45 @@ components:
             message: Ora de sfârșit trebuie să fie după ora de început.
 
   schemas:
+    OccupancyStats:
+      type: object
+      required: [from, to, days, total, facilities]
+      properties:
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        days: { type: integer, example: 7 }
+        total:
+          type: object
+          properties:
+            bookings: { type: integer }
+            cancelled: { type: integer }
+            bookedMinutes: { type: integer }
+            capacityMinutes: { type: integer }
+            occupancy: { type: number, example: 0.214 }
+        facilities:
+          type: array
+          items:
+            type: object
+            properties:
+              facilityId: { type: string, format: uuid }
+              facilityName: { type: string, example: Bazin de înot }
+              type: { $ref: '#/components/schemas/FacilityType' }
+              bookings: { type: integer, description: Rezervări active și finalizate }
+              cancelled: { type: integer }
+              cancelledByMaintenance: { type: integer }
+              bookedMinutes: { type: integer, description: Minute-persoană rezervate }
+              capacityMinutes: { type: integer }
+              occupancy: { type: number, description: bookedMinutes / capacityMinutes, example: 0.31 }
+              minutesByRole:
+                type: object
+                properties:
+                  STUDENT: { type: integer }
+                  TEACHER: { type: integer }
+                  ADMIN: { type: integer }
+              busiestHour:
+                type: string
+                nullable: true
+                example: '19:00'
     Health:
       type: object
       required: [status, db, dbMs, time]

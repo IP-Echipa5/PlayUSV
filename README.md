@@ -16,6 +16,8 @@ openapi.yaml   contractul API-ului, servit la /api/docs
 - `*.service.ts`: regulile de business;
 - `*.repository.ts`: tot accesul la baza de date prin Prisma.
 
+`stats/` are doar routes + service + repository de citire: `GET /api/stats/occupancy` (administrator) dă gradul de ocupare pe baze, minute pe rol și ora cea mai aglomerată.
+
 În plus: `auth/` (Google + JWT), `middleware/` (autentificare, rol de admin, handler central de erori care întoarce mereu `{ code, message }`), `lib/` (timp, erori, Prisma).
 
 ## Instalare
