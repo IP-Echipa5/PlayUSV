@@ -100,6 +100,10 @@ curl -X POST http://localhost:3000/api/auth/dev-login -H "Content-Type: applicat
 
 Folosește `token` din răspuns în antetul `Authorization: Bearer <token>`.
 
+## Limitare login
+
+`/api/auth/*` primește 429 `TOO_MANY_REQUESTS` (cu `Retry-After`) după `AUTH_RATE_LIMIT` cereri pe minut de pe același IP. Contorul e în memorie, deci se resetează la repornirea serverului.
+
 ## Postgres local (docker)
 
 pt teste nu ai nevoie de neon, merge un postgres local:
@@ -149,5 +153,3 @@ npm run typecheck   # tsc
 ## Coduri de eroare adăugate față de prima versiune a specificației
 
 `BOOKING_IN_PAST`, `BOOKING_TOO_FAR_AHEAD`, `ALREADY_BOOKED` (aceeași persoană, același interval, aceeași bază), `BOOKING_NOT_CANCELLABLE`, `FACILITY_HAS_ACTIVE_BOOKINGS`, `MAINTENANCE_OVERLAP`. Toate sunt documentate în `openapi.yaml`.
-
-**Limitare login:** `/api/auth/*` primește 429 `TOO_MANY_REQUESTS` (cu `Retry-After`) după `AUTH_RATE_LIMIT` cereri pe minut de pe același IP. Contorul e în memorie, deci se resetează la repornirea serverului.
