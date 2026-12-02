@@ -26,6 +26,11 @@ export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
       .json({ code: 'VALIDATION_ERROR', message: 'Corpul cererii nu este JSON valid.' });
     return;
   }
+  // express.json are limita de 100kb; inainte cadea pe 500 (gasit la testul de penetrare)
+  if (err?.type === 'entity.too.large') {
+    res.status(413).json({ code: 'PAYLOAD_TOO_LARGE', message: 'Corpul cererii este prea mare.' });
+    return;
+  }
   console.error(err);
   res.status(500).json({ code: 'INTERNAL_ERROR', message: 'A apărut o eroare neașteptată.' });
 };
