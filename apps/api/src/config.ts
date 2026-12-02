@@ -11,6 +11,11 @@ function duration(name: string, fallback: string): string {
   return value;
 }
 
+function trustProxy(value: string | undefined): number | string | undefined {
+  if (!value) return undefined;
+  return /^\d+$/.test(value) ? Number(value) : value;
+}
+
 export const config = {
   port: Number(process.env.PORT ?? 3000),
   isDev: process.env.NODE_ENV === 'development',
@@ -26,6 +31,10 @@ export const config = {
     .split(',')
     .map((o) => o.trim().replace(/\/$/, ''))
     .filter(Boolean),
+  // cate cereri pe /api/auth poate face un IP intr-un minut
+  authRateLimit: Number(process.env.AUTH_RATE_LIMIT ?? 20),
+  // TRUST_PROXY=1 (numar de proxy-uri) sau o lista de ip-uri; fara el req.ip e ip-ul conexiunii
+  trustProxy: trustProxy(process.env.TRUST_PROXY),
   // Not yet decided by the client; see README.
   maxDaysAhead: Number(process.env.BOOKING_MAX_DAYS_AHEAD ?? 14),
   cancelCutoffMinutes: Number(process.env.CANCEL_CUTOFF_MINUTES ?? 0),
