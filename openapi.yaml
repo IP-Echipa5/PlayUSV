@@ -541,6 +541,58 @@ paths:
         '403':
           $ref: '#/components/responses/AccountBlocked'
 
+  /bookings/me/ics:
+    get:
+      tags: [Bookings]
+      summary: Rezervările mele viitoare ca fișier de calendar (.ics)
+      description: |
+        Fișier iCalendar (RFC 5545) cu rezervările viitoare active ale utilizatorului, de importat
+        în Google Calendar, Outlook sau calendarul telefonului. Orele sunt în UTC.
+      operationId: downloadMyBookingsIcs
+      responses:
+        '200':
+          description: Calendar cu câte un eveniment pe rezervare
+          content:
+            text/calendar:
+              schema:
+                type: string
+              example: |
+                BEGIN:VCALENDAR
+                VERSION:2.0
+                PRODID:-//Echipa 5//PlayUSV//RO
+                BEGIN:VEVENT
+                UID:3f1c…@playusv
+                DTSTART:20261203T160000Z
+                DTEND:20261203T170000Z
+                SUMMARY:Bazin de înot
+                STATUS:CONFIRMED
+                END:VEVENT
+                END:VCALENDAR
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /bookings/{bookingId}/ics:
+    get:
+      tags: [Bookings]
+      summary: O rezervare ca fișier de calendar (.ics)
+      description: Proprietarul sau un administrator. Rezervarea anulată are `STATUS:CANCELLED`.
+      operationId: downloadBookingIcs
+      parameters:
+        - $ref: '#/components/parameters/BookingId'
+      responses:
+        '200':
+          description: Calendar cu un singur eveniment
+          content:
+            text/calendar:
+              schema:
+                type: string
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
   /bookings/{bookingId}:
     get:
       tags: [Bookings]
