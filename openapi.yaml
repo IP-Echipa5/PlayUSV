@@ -400,6 +400,19 @@ paths:
             format: uuid
         - name: date
           in: query
+          description: O singură zi; dacă e dată, `from` și `to` se ignoră
+          schema:
+            type: string
+            format: date
+        - name: from
+          in: query
+          description: De la ziua aceasta (inclusiv)
+          schema:
+            type: string
+            format: date
+        - name: to
+          in: query
+          description: Până la ziua aceasta (inclusiv)
           schema:
             type: string
             format: date
@@ -513,6 +526,40 @@ paths:
                   value:
                     code: ALREADY_BOOKED
                     message: Ai deja o rezervare la această bază în intervalul ales.
+
+  /bookings/export.csv:
+    get:
+      tags: [Bookings]
+      summary: Export rezervări în CSV (administrator)
+      description: |
+        Aceleași filtre ca `GET /bookings`. Fișier CSV cu separator `;` și BOM UTF-8, ca să se
+        deschidă direct în Excel în română, cu diacritice. Coloane: id, data, inceput, sfarsit,
+        baza, teren, utilizator, status, anulata_de, creata_la. Valorile care încep cu
+        `= + - @` primesc un `'` în față (protecție la CSV injection).
+      operationId: exportBookingsCsv
+      parameters:
+        - { name: facilityId, in: query, schema: { type: string, format: uuid } }
+        - { name: date, in: query, schema: { type: string, format: date } }
+        - { name: from, in: query, schema: { type: string, format: date } }
+        - { name: to, in: query, schema: { type: string, format: date } }
+        - { name: userId, in: query, schema: { type: string, format: uuid } }
+        - { name: status, in: query, schema: { $ref: '#/components/schemas/BookingStatus' } }
+      responses:
+        '200':
+          description: Fișierul CSV
+          content:
+            text/csv:
+              schema:
+                type: string
+              example: |
+                id;data;inceput;sfarsit;baza;teren;utilizator;status;anulata_de;creata_la
+                3f1c…;2026-12-03;18:00;19:00;Bazin de înot;Bazinul;Ana Popescu;activa;;2026-12-01T10:00:00.000Z
+        '400':
+          $ref: '#/components/responses/ValidationError'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
 
   /bookings/me:
     get:
