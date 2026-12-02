@@ -44,6 +44,8 @@ Completează `apps/api/.env` (fișierul nu se urcă în git):
 | `JWT_EXPIRES_IN`         | Cat e valabil tokenul, ex. `12h`, `7d` (implicit 7d).                                          |
 | `ADMIN_EMAILS`           | Emailurile cu rol ADMIN, separate prin virgulă.                                                |
 | `CORS_ORIGINS`           | Originile frontend-ului (CORS), separate prin virgula, ex. `http://localhost:5173`.            |
+| `AUTH_RATE_LIMIT`        | Câte cereri pe `/api/auth/*` poate face un IP într-un minut (implicit 20).                     |
+| `TRUST_PROXY`            | Pus doar în spatele unui proxy (ex. `1`), ca limitarea să vadă IP-ul real din X-Forwarded-For. |
 | `PORT`                   | Portul serverului (implicit 3000).                                                             |
 | `NODE_ENV`               | `development` activează `POST /api/auth/dev-login`. Nu îl seta așa în producție.               |
 | `BOOKING_MAX_DAYS_AHEAD` | Cu câte zile în avans se poate rezerva (implicit 14).                                          |
@@ -147,3 +149,5 @@ npm run typecheck   # tsc
 ## Coduri de eroare adăugate față de prima versiune a specificației
 
 `BOOKING_IN_PAST`, `BOOKING_TOO_FAR_AHEAD`, `ALREADY_BOOKED` (aceeași persoană, același interval, aceeași bază), `BOOKING_NOT_CANCELLABLE`, `FACILITY_HAS_ACTIVE_BOOKINGS`, `MAINTENANCE_OVERLAP`. Toate sunt documentate în `openapi.yaml`.
+
+**Limitare login:** `/api/auth/*` primește 429 `TOO_MANY_REQUESTS` (cu `Retry-After`) după `AUTH_RATE_LIMIT` cereri pe minut de pe același IP. Contorul e în memorie, deci se resetează la repornirea serverului.
