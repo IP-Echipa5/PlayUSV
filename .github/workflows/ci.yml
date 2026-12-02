@@ -36,3 +36,29 @@ jobs:
       - run: npm test
         env:
           DATABASE_URL_TEST: postgresql://postgres@localhost:5432/csb_test
+
+  web-e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      # npm nu ruleaza scripturile de instalare, binarul cypress se ia separat
+      - run: npx cypress install
+        working-directory: apps/web
+      # testele merg pe modul demo, fara backend
+      - run: npm run build -w apps/web
+        env:
+          VITE_DEMO: '1'
+      - run: npx vite preview --port 5173 --strictPort &
+        working-directory: apps/web
+      - run: for i in $(seq 30); do curl -sf http://localhost:5173 >/dev/null && exit 0; sleep 1; done; exit 1
+      - run: npm run e2e -w apps/web
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: cypress-screenshots
+          path: apps/web/cypress/screenshots

@@ -23,5 +23,22 @@ VITE_DEMO=1 npm run build -w apps/web   # build doar cu demo
 - datele stau in localStorage si se refac in fiecare zi relativ la azi; din profil le poti reseta
 - sesiunea de demo e separata de cea reala (`csb.session.demo`)
 
+## teste e2e (cypress)
+
+`cypress/e2e/rezervare.cy.ts` trece prin fluxul principal pe modul demo: lista de baze + cautare,
+rezervare ca profesor pana in Rezervari, regula de 18:00, limita zilnica la bazin, anulare.
+ora e fixata in teste (miercuri 12:00), deci rezultatul nu depinde de cand le rulezi.
+
+```bash
+npm run dev:web                          # intr-un terminal
+npm run e2e -w apps/web                  # headless in chrome
+npm run e2e:open -w apps/web             # interfata cypress, vezi pas cu pas
+npx cypress run --browser chromium       # din apps/web, daca ai chromium in loc de chrome
+```
+
+prima data, daca lipseste binarul: `npx cypress install` din `apps/web`.
+in ci ruleaza jobul `web-e2e` pe build-ul de demo.
+nu folosi electronul default din cypress: acolo nu merg tranzitiile css si pica testul de anulare (swipe).
+
 pe main, workflow-ul `pages` publica demo-ul la https://ip-echipa5.github.io/PlayUSV/
 (o singura data: settings → pages → source = github actions, trebuie admin pe repo)
