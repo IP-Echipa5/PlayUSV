@@ -3,8 +3,8 @@ import { z } from 'zod';
 import * as s from '../lib/schemas';
 import { toEndMinutes, toMinutes } from '../lib/time';
 import { requireAdmin } from '../middleware/auth';
-import { toCsv } from './bookings.csv';
 import * as bookingsService from './bookings.service';
+import { toCsv } from './bookings.csv';
 
 export const bookingsRouter = Router();
 

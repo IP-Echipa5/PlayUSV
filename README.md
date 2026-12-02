@@ -84,13 +84,13 @@ verificare rapida ca merge serverul si baza de date (fara token):
 curl http://localhost:3000/api/health   # {"status":"ok","db":"ok",...} sau 503 DB_UNAVAILABLE
 ```
 
-## Export CSV (administrator)
-
-`GET /api/bookings/export.csv` cu aceleași filtre ca `GET /api/bookings` (`facilityId`, `date`, `from`, `to`, `userId`, `status`). Separator `;` și BOM UTF-8, deci se deschide direct în Excel cu diacritice. Valorile care încep cu `= + - @` primesc un `'` în față, ca Excel să nu le execute ca formule.
-
 ## Swagger UI
 
 Deschide `http://localhost:3000/api/docs`. Apasă **Authorize** și lipește un token (vezi mai jos).
+
+## Export CSV (administrator)
+
+`GET /api/bookings/export.csv` cu aceleași filtre ca `GET /api/bookings` (`facilityId`, `date`, `from`, `to`, `userId`, `status`). Separator `;` și BOM UTF-8, deci se deschide direct în Excel cu diacritice. Valorile care încep cu `= + - @` primesc un `'` în față, ca Excel să nu le execute ca formule.
 
 ## Token de dezvoltare
 
