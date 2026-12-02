@@ -23,6 +23,9 @@ info:
 
     **Cont blocat:** orice endpoint autentificat răspunde cu 403 `ACCOUNT_BLOCKED` dacă
     administratorul a blocat contul.
+
+    **Corp prea mare:** un corp JSON peste 100 KB primește 413 `PAYLOAD_TOO_LARGE`,
+    iar un JSON invalid 400 `VALIDATION_ERROR`.
 servers:
   - url: http://localhost:3000/api
     description: Server local de dezvoltare
