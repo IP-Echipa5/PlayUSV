@@ -12,6 +12,7 @@ import { cors } from './middleware/cors';
 import { errorHandler, notFoundHandler } from './middleware/errorHandler';
 import { securityHeaders } from './middleware/securityHeaders';
 import { maintenanceRouter } from './maintenance/maintenance.routes';
+import { statsRouter } from './stats/stats.routes';
 import { usersRouter } from './users/users.routes';
 
 const spec = YAML.parse(fs.readFileSync(path.resolve(__dirname, '../../../openapi.yaml'), 'utf8'));
@@ -31,6 +32,7 @@ api.use(authenticate);
 api.use('/users', usersRouter);
 api.use('/facilities', facilitiesRouter);
 api.use('/bookings', bookingsRouter);
+api.use('/stats', statsRouter);
 api.use(maintenanceRouter);
 app.use('/api', api);
 
