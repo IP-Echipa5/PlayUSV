@@ -19,7 +19,14 @@ type Gsi = {
 export function Logo() {
   return (
     <div className="logo" aria-hidden>
-      <svg width="56" height="56" viewBox="0 0 56 56" fill="none" stroke="#fff" strokeWidth="4.5">
+      <svg
+        width="56"
+        height="56"
+        viewBox="0 0 56 56"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="4.5"
+      >
         <rect x="6" y="13" width="44" height="30" rx="6" />
         <circle cx="28" cy="28" r="7.5" />
         <path d="M28 13v30" />
@@ -86,7 +93,7 @@ export function Login() {
       <div className="login-hero">
         <Logo />
         <h1>Campus Sports Booking</h1>
-        <p>Rezervă bazinul, sala de fitness și terenurile universității în câteva secunde.</p>
+        <p>Rezervă bazinul, sala de fitness sau terenurile universității în câteva secunde!</p>
       </div>
       <div className="login-actions">
         {(notice || error) && <p className="note text-red center">{error ?? notice}</p>}
@@ -105,12 +112,12 @@ export function Login() {
               onChange={(e) => setEmail(e.target.value)}
             />
             <button className="btn" type="submit">
-              Intră (dev-login)
+              Intră în cont
             </button>
           </form>
         ) : (
           <button type="button" className="btn" onClick={() => setDevOpen(true)}>
-            Continuă cu Google
+            Loghează-te cu Google
           </button>
         )}
         <p className="note center">
