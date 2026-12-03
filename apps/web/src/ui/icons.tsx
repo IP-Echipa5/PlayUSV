@@ -90,10 +90,10 @@ export function FacilityGlyph({ type, size = 19 }: { type: FacilityType } & P) {
 }
 
 export const facilityColor: Record<FacilityType, string> = {
-  POOL: 'var(--cyan)',
-  GYM: 'var(--purple)',
-  FOOTBALL: 'var(--green)',
-  BASKETBALL: 'var(--orange)',
+  POOL: 'linear-gradient(135deg, #22d3ee, #0284c7)',
+  GYM: 'linear-gradient(135deg, #c084fc, #7c3aed)',
+  FOOTBALL: 'linear-gradient(135deg, #3cb371, #556b2f)',
+  BASKETBALL: 'linear-gradient(135deg, #ffd700, #ff8c00)',
 };
 
 export const FacilityIcon = ({ type, muted }: { type: FacilityType; muted?: boolean }) => (
