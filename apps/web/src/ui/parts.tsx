@@ -61,7 +61,14 @@ export function DayStrip({
           key={d}
           type="button"
           className={d === value ? 'day on' : 'day'}
-          onClick={() => onChange(d)}
+          onClick={(e) => {
+            onChange(d);
+            e.currentTarget.scrollIntoView({
+              behavior: 'smooth',
+              inline: 'center',
+              block: 'nearest',
+            });
+          }}
         >
           <span className="day-letter">{dayLetter(d)}</span>
           <span className="day-circle">{dayNumber(d)}</span>
@@ -175,11 +182,18 @@ export function Sheet({
       >
         <div className="grabber" />
         <header className="sheet-head">
-          <button type="button" className="text-blue" onClick={onClose}>
-            Anulează
-          </button>
-          <h2>{title}</h2>
           <span />
+          <h2>{title}</h2>
+          <button type="button" className="sheet-close" onClick={onClose} aria-label="Anulează">
+            <svg width="12" height="12" viewBox="0 0 12 12">
+              <path
+                d="M2 2l8 8M10 2l-8 8"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </button>
         </header>
         <div className="sheet-body">{children}</div>
         <div className="sheet-foot">{footer}</div>
