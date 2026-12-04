@@ -162,4 +162,4 @@ npm run typecheck   # tsc
 
 ## Coduri de eroare adăugate față de prima versiune a specificației
 
-`BOOKING_IN_PAST`, `BOOKING_TOO_FAR_AHEAD`, `ALREADY_BOOKED` (aceeași persoană, același interval, aceeași bază), `BOOKING_NOT_CANCELLABLE`, `FACILITY_HAS_ACTIVE_BOOKINGS`, `MAINTENANCE_OVERLAP`. Toate sunt documentate în `openapi.yaml`.
+`BOOKING_IN_PAST`, `BOOKING_TOO_FAR_AHEAD`, `ALREADY_BOOKED` (aceeași persoană, același interval, aceeași bază), `BOOKING_NOT_CANCELLABLE`, `FACILITY_HAS_ACTIVE_BOOKINGS`, `MAINTENANCE_OVERLAP`, `PAYLOAD_TOO_LARGE` (corp JSON peste 100 KB). Toate sunt documentate în `openapi.yaml`.
