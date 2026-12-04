@@ -84,6 +84,10 @@ verificare rapida ca merge serverul si baza de date (fara token):
 curl http://localhost:3000/api/health   # {"status":"ok","db":"ok",...} sau 503 DB_UNAVAILABLE
 ```
 
+## Export în calendar
+
+`GET /api/bookings/me/ics` descarcă rezervările viitoare active ca fișier `.ics` (Google Calendar → Setări → Import, sau deschis direct pe telefon). `GET /api/bookings/{id}/ics` dă o singură rezervare. Orele sunt scrise în UTC, deci calendarul le arată corect în orice fus orar.
+
 ## Swagger UI
 
 Deschide `http://localhost:3000/api/docs`. Apasă **Authorize** și lipește un token (vezi mai jos).
