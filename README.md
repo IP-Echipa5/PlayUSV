@@ -46,6 +46,8 @@ Completează `apps/api/.env` (fișierul nu se urcă în git):
 | `JWT_EXPIRES_IN`         | Cat e valabil tokenul, ex. `12h`, `7d` (implicit 7d).                                          |
 | `ADMIN_EMAILS`           | Emailurile cu rol ADMIN, separate prin virgulă.                                                |
 | `CORS_ORIGINS`           | Originile frontend-ului (CORS), separate prin virgula, ex. `http://localhost:5173`.            |
+| `AUTH_RATE_LIMIT`        | Câte cereri pe `/api/auth/*` poate face un IP într-un minut (implicit 20).                     |
+| `TRUST_PROXY`            | Pus doar în spatele unui proxy (ex. `1`), ca limitarea să vadă IP-ul real din X-Forwarded-For. |
 | `PORT`                   | Portul serverului (implicit 3000).                                                             |
 | `NODE_ENV`               | `development` activează `POST /api/auth/dev-login`. Nu îl seta așa în producție.               |
 | `BOOKING_MAX_DAYS_AHEAD` | Cu câte zile în avans se poate rezerva (implicit 14).                                          |
@@ -107,6 +109,10 @@ curl -X POST http://localhost:3000/api/auth/dev-login -H "Content-Type: applicat
 ```
 
 Folosește `token` din răspuns în antetul `Authorization: Bearer <token>`.
+
+## Limitare login
+
+`/api/auth/*` primește 429 `TOO_MANY_REQUESTS` (cu `Retry-After`) după `AUTH_RATE_LIMIT` cereri pe minut de pe același IP. Contorul e în memorie, deci se resetează la repornirea serverului.
 
 ## Postgres local (docker)
 

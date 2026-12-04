@@ -112,6 +112,8 @@ paths:
                   value:
                     code: ACCOUNT_BLOCKED
                     message: Contul tău a fost blocat de administrator.
+        '429':
+          $ref: '#/components/responses/TooManyRequests'
 
   /users/me:
     get:
@@ -889,6 +891,21 @@ components:
         format: uuid
 
   responses:
+    TooManyRequests:
+      description: |
+        Prea multe cereri de pe același IP pe `/auth/*` (implicit 20 pe minut, `AUTH_RATE_LIMIT`).
+        Antetul `Retry-After` spune după câte secunde se poate reîncerca.
+      headers:
+        Retry-After:
+          schema:
+            type: integer
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+          example:
+            code: TOO_MANY_REQUESTS
+            message: Prea multe încercări. Încearcă din nou peste 42 s.
     Unauthorized:
       description: Lipsește token-ul de autentificare sau a expirat
       content:
