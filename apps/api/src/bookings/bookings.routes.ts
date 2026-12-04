@@ -4,6 +4,7 @@ import * as s from '../lib/schemas';
 import { toEndMinutes, toMinutes } from '../lib/time';
 import { requireAdmin } from '../middleware/auth';
 import * as bookingsService from './bookings.service';
+import { toCsv } from './bookings.csv';
 
 export const bookingsRouter = Router();
 
@@ -25,16 +26,32 @@ bookingsRouter.post('/', async (req, res) => {
   res.status(201).json(await bookingsService.create(req.user, bookingCreate.parse(req.body)));
 });
 
+const listQuery = z
+  .object({
+    facilityId: s.uuid.optional(),
+    date: s.date.optional(),
+    from: s.date.optional(),
+    to: s.date.optional(),
+    userId: s.uuid.optional(),
+    status: z.enum(['ACTIVE', 'CANCELLED', 'COMPLETED']).optional(),
+  })
+  .refine((q) => !q.from || !q.to || q.from <= q.to, {
+    message: 'Data de început trebuie să fie înainte de data de sfârșit.',
+  });
+
 bookingsRouter.get('/', requireAdmin, async (req, res) => {
-  const q = z
-    .object({
-      facilityId: s.uuid.optional(),
-      date: s.date.optional(),
-      userId: s.uuid.optional(),
-      status: z.enum(['ACTIVE', 'CANCELLED', 'COMPLETED']).optional(),
-    })
-    .parse(req.query);
-  res.json(await bookingsService.list(q));
+  res.json(await bookingsService.list(listQuery.parse(req.query)));
+});
+
+// aceleasi filtre ca GET /bookings, ca fisier pt excel
+bookingsRouter.get('/export.csv', requireAdmin, async (req, res) => {
+  const q = listQuery.parse(req.query);
+  const rows = await bookingsService.list(q);
+  const name = q.date ?? [q.from, q.to].filter(Boolean).join('_');
+  res
+    .type('text/csv; charset=utf-8')
+    .attachment(`rezervari${name ? `-${name}` : ''}.csv`)
+    .send(toCsv(rows));
 });
 
 bookingsRouter.get('/me', async (req, res) => {

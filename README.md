@@ -88,6 +88,10 @@ curl http://localhost:3000/api/health   # {"status":"ok","db":"ok",...} sau 503 
 
 Deschide `http://localhost:3000/api/docs`. Apasă **Authorize** și lipește un token (vezi mai jos).
 
+## Export CSV (administrator)
+
+`GET /api/bookings/export.csv` cu aceleași filtre ca `GET /api/bookings` (`facilityId`, `date`, `from`, `to`, `userId`, `status`). Separator `;` și BOM UTF-8, deci se deschide direct în Excel cu diacritice. Valorile care încep cu `= + - @` primesc un `'` în față, ca Excel să nu le execute ca formule.
+
 ## Token de dezvoltare
 
 Cât timp `NODE_ENV=development`, există ruta `POST /api/auth/dev-login` (nu apare în `openapi.yaml`). Primește un email și întoarce un JWT, fără Google. Regulile de domeniu și de cont blocat se aplică la fel ca la login-ul real.
