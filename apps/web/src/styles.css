@@ -8,19 +8,19 @@
   --separator: #c6c6c8;
   --disabled: #c7c7cc;
   --fill: #e3e3e8;
-  --blue: #007aff;
+  --blue: #4f46e5;
   --blue-soft: #eaf3ff;
   --red: #ff3b30;
   --orange: #ff9500;
   --green: #34c759;
   --cyan: #32ade6;
   --purple: #af52de;
+  --hero: linear-gradient(160deg, #1e1b4b 0%, #4338ca 55%, #0891b2 100%);
+  --accent: linear-gradient(135deg, #4f46e5, #06b6d4);
   --radius: 10px;
   --radius-btn: 12px;
 
-  font-family:
-    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
-    sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
   font-size: 17px;
   color: var(--text);
   -webkit-font-smoothing: antialiased;
@@ -127,13 +127,14 @@ button {
   overflow-y: auto;
   padding: 0 16px 24px;
 }
-
+/*textele de sus, cel cu bold*/
 .large-title {
-  margin: 46px 0 9px;
+  margin: 25px 0 9px;
   font-size: 34px;
   font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 41px;
+  text-align: center;
 }
 
 .nav-bar {
@@ -278,8 +279,9 @@ button {
   justify-content: center;
   width: 100%;
   height: 50px;
-  border-radius: var(--radius-btn);
-  background: var(--blue);
+  border-radius: 20px;
+  background: var(--accent);
+  box-shadow: 0 8px 20px rgb(79 70 229 / 0.35);
   color: #fff;
   font-weight: 600;
 }
@@ -349,12 +351,19 @@ button {
 /* --- tab bar --- */
 
 .tab-bar {
-  flex: none;
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 26px;
+  z-index: 20;
   display: flex;
-  height: 83px;
-  padding-bottom: 30px;
-  background: rgb(249 249 249 / 0.94);
-  border-top: 0.5px solid rgb(0 0 0 / 0.3);
+  height: 64px;
+  padding: 6px;
+  border-radius: 24px;
+  background: rgb(255 255 255 / 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 10px 30px rgb(30 27 75 / 0.15);
 }
 
 .tab-bar button {
@@ -364,13 +373,25 @@ button {
   align-items: center;
   justify-content: center;
   gap: 3px;
-  color: #999;
-  font-size: 10px;
-  font-weight: 500;
+  border-radius: 18px;
+  color: var(--secondary);
+  font-size: 11px;
+  font-weight: 600;
+  transition:
+    background 0.2s,
+    color 0.2s;
 }
 
 .tab-bar button.on {
+  background: #eef2ff;
   color: var(--blue);
+}
+
+.tab-bar button.on svg {
+  transform: translateY(-1px) scale(1.08); /* iconița „se ridică” puțin */
+}
+.tab-bar button svg {
+  transition: transform 0.2s;
 }
 
 /* --- cautare, segmented, zile --- */
@@ -497,7 +518,9 @@ button {
   z-index: 20;
   display: flex;
   align-items: flex-end;
-  background: rgb(0 0 0 / 0.4);
+  background: rgb(15 12 40 / 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
   animation: fade 0.2s ease;
 }
 
@@ -505,8 +528,8 @@ button {
   display: flex;
   flex-direction: column;
   width: 100%;
-  height: calc(100% - 4px);
-  border-radius: 12px 12px 0 0;
+  max-height: 90%;
+  border-radius: 32px 32px 0 0;
   background: var(--bg);
   animation: slide-up 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -532,8 +555,8 @@ button {
 
 .sheet-head h2 {
   margin: 0;
-  font-size: 17px;
-  font-weight: 600;
+  font-size: 19px;
+  font-weight: 800;
 }
 
 .sheet-body {
@@ -566,7 +589,7 @@ button {
   flex-direction: column;
   justify-content: space-between;
   padding: 0 24px 40px;
-  background: var(--card);
+  background: transparent;
 }
 
 .login-hero {
@@ -577,19 +600,22 @@ button {
   justify-content: center;
   text-align: center;
   padding-top: 40px;
+  position: relative;
+  isolation: isolate;
 }
 
 .login-hero h1 {
   margin: 24px 0 9px;
   font-size: 28px;
   font-weight: 700;
+  color: #fff;
 }
 
 .login-hero p {
   margin: 0;
   max-width: 310px;
   font-size: 15px;
-  color: var(--secondary);
+  color: #fff;
 }
 
 .logo {
@@ -598,14 +624,18 @@ button {
   width: 100px;
   height: 100px;
   border-radius: 22px;
-  background: linear-gradient(135deg, var(--cyan), var(--blue));
-  box-shadow: 0 8px 24px rgb(0 122 255 / 0.25);
+  background: #fff;
+  color: var(--blue);
+  box-shadow: 0 12px 30px rgb(0 0 0 / 0.2);
 }
 
 .login-actions {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 24px;
 }
 
 .dev-login {
@@ -685,4 +715,355 @@ button {
 
 .login .list {
   background: var(--bg);
+}
+.btn {
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+.btn:active {
+  transform: scale(0.96);
+  box-shadow: none;
+}
+
+.list > * {
+  animation: intra 0.4s ease both;
+}
+.list > *:nth-child(2) {
+  animation-delay: 0.06s;
+}
+.list > *:nth-child(3) {
+  animation-delay: 0.12s;
+}
+.list > *:nth-child(4) {
+  animation-delay: 0.18s;
+}
+
+@keyframes intra {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.phone:has(.login) {
+  background: var(--hero);
+}
+.phone:has(.login) .status-bar {
+  color: #fff;
+}
+
+.login-hero::before,
+.login-hero::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(40px);
+  opacity: 0.5;
+  z-index: -1;
+}
+.login-hero::before {
+  width: 220px;
+  height: 220px;
+  background: #06b6d4;
+  top: 10%;
+  left: -60px;
+}
+.login-hero::after {
+  width: 180px;
+  height: 180px;
+  background: #a855f7;
+  bottom: 15%;
+  right: -50px;
+}
+
+.baze .search {
+  height: 46px;
+  margin-top: 12px;
+  padding: 0 16px;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 4px 16px rgb(79 70 229 / 0.08);
+}
+
+/* --- pagina Baze sportive: carduri --- */
+
+/* lista devine un teanc de carduri separate */
+.baze .list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: transparent;
+  overflow: visible;
+}
+
+/* fiecare baza = un card */
+.baze .row {
+  padding: 16px;
+  border-radius: 20px;
+  box-shadow: 0 6px 20px rgb(30 27 75 / 0.08);
+  transition:
+    transform 0.15s,
+    box-shadow 0.15s;
+}
+
+/* ascundem liniile subtiri dintre randuri */
+.baze .row + .row::before {
+  display: none;
+}
+
+/* efect la hover si la apasare */
+.baze .row:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 28px rgb(30 27 75 / 0.14);
+}
+.baze .row:active {
+  transform: scale(0.98);
+}
+
+/* iconite mari si text mai clar */
+.baze .icon-tile {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 14px rgb(0 0 0 / 0.15);
+}
+
+.baze .row-title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+/* nota despre 18:00 ca un banner */
+.baze .note {
+  margin-top: 16px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #eef2ff;
+  color: var(--blue);
+  font-weight: 600;
+}
+.baze .icon-tile svg {
+  width: 28px;
+  height: 28px;
+  stroke-width: 2;
+}
+
+.baze .icon-tile::after {
+  content: '';
+  position: absolute;
+  inset: 0 0 50% 0;
+  background: linear-gradient(rgb(255 255 255 / 0.35), transparent);
+}
+
+/* intervalele pe 2 coloane */
+.calendar .list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  background: transparent;
+  overflow: visible;
+}
+
+/* fiecare interval = un card mic */
+.calendar .row {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgb(30 27 75 / 0.07);
+  transition: transform 0.15s;
+}
+.calendar .row + .row::before {
+  display: none;
+} /* fără liniile dintre rânduri */
+.calendar .row:active {
+  transform: scale(0.96);
+}
+
+.calendar .row-title {
+  font-weight: 700;
+}
+.calendar .row-value {
+  font-size: 13px;
+}
+
+/* intervalele ocupate, trecute sau restricționate: mai șterse */
+.calendar .row:disabled {
+  opacity: 0.55;
+  box-shadow: none;
+}
+
+.calendar .row.selected {
+  background: var(--accent);
+  color: #fff;
+}
+.calendar .row.selected .row-value {
+  color: rgb(255 255 255 / 0.85);
+}
+
+/* bifa ✓ în colțul cardului, albă */
+.calendar .row .text-blue {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.calendar .row.selected .text-blue {
+  color: #fff;
+}
+
+/* zilele: litera sus, cercul jos */
+.calendar .day {
+  width: 44px;
+}
+
+/* cercul cu numarul zilei */
+.calendar .day-circle {
+  width: 42px;
+  height: 42px;
+  background: #fff;
+  font-weight: 600;
+  box-shadow: 0 3px 10px rgb(30 27 75 / 0.08);
+  transition: transform 0.15s;
+}
+.calendar .day:active .day-circle {
+  transform: scale(0.92);
+}
+
+/* ziua aleasa: cerc cu gradient si umbra colorata */
+.calendar .day.on .day-circle {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 6px 14px rgb(79 70 229 / 0.35);
+}
+.calendar .day.on .day-letter {
+  color: var(--blue);
+}
+
+.calendar .segmented {
+  margin-top: 14px;
+  padding: 4px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 3px 10px rgb(30 27 75 / 0.06);
+}
+.calendar .segmented button {
+  height: 34px;
+  border-radius: 10px;
+}
+.calendar .segmented button.on {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: none;
+}
+
+.calendar .bottom-bar {
+  border-top: 0;
+  border-radius: 28px 28px 0 0;
+  box-shadow: 0 -8px 30px rgb(30 27 75 / 0.08);
+}
+
+/* zilele se deruleaza stanga-dreapta */
+.calendar .day-strip {
+  justify-content: flex-start;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 6px 2px 12px; /* loc pentru umbre, ca să nu fie tăiate */
+  scroll-snap-type: x mandatory; /* se „prinde” frumos pe fiecare zi */
+  scrollbar-width: none; /* ascunde bara de scroll (Firefox) */
+}
+.calendar .day-strip::-webkit-scrollbar {
+  display: none; /* ascunde bara de scroll (Chrome, Edge) */
+}
+.calendar .day {
+  flex: none; /* zilele nu se mai înghesuie */
+  scroll-snap-align: start;
+}
+
+.screen-col:has(.tab-bar) .screen {
+  padding-bottom: 110px;
+}
+/* --- fereastra de confirmare: biletul de rezervare --- */
+
+/* cardul cu detaliile rezervarii */
+.ticket {
+  border-radius: 20px;
+  box-shadow: 0 8px 24px rgb(30 27 75 / 0.1);
+}
+
+/* dunga de gradient de sus */
+.ticket::before {
+  content: '';
+  display: block;
+  height: 6px;
+  background: var(--accent);
+}
+
+/* valorile (numele bazei, ziua, ora) mai vizibile */
+.ticket .row-value {
+  color: var(--text);
+  font-weight: 700;
+}
+
+/* lista "Au mai rezervat" tot cu colturi mari */
+.sheet .list {
+  border-radius: 20px;
+}
+.sheet .avatar {
+  box-shadow: 0 3px 8px rgb(0 0 0 / 0.15);
+}
+
+/* fereastra se deschide in pagina calendarului, asa ca anulam aici
+   stilul de grila al intervalelor (.calendar .list / .calendar .row) */
+.sheet .list {
+  display: block;
+  background: var(--card);
+  overflow: hidden;
+}
+.sheet .row {
+  flex-direction: row;
+  align-items: center;
+  padding: 12px 16px;
+  border-radius: 0;
+  box-shadow: none;
+}
+.sheet .row + .row::before {
+  display: block;
+}
+.sheet .row:active {
+  transform: none;
+}
+.sheet .row-title {
+  font-weight: 400;
+}
+.sheet .row-value {
+  font-size: 15px;
+}
+
+/* butonul rotund de închidere a ferestrei */
+.sheet-head .sheet-close {
+  justify-self: end;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgb(118 118 128 / 0.12);
+  color: var(--secondary);
+  transition:
+    background 0.15s,
+    transform 0.15s;
+}
+.sheet-head .sheet-close:hover {
+  background: rgb(118 118 128 / 0.2);
+}
+.sheet-head .sheet-close:active {
+  transform: scale(0.9);
 }

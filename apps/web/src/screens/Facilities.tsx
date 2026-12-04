@@ -20,21 +20,26 @@ export function Facilities({ onOpen }: { onOpen: (f: Facility) => void }) {
   const { api } = useAuth();
   const { data, error, loading, reload } = useLoad(() => api.facilities(), [api]);
   const [q, setQ] = useState('');
+  const [focused, setFocused] = useState(false);
+  // cautarea e "activa" cat timp e selectata casuta sau e scris ceva in ea
+  const searching = focused || q.trim() !== '';
   const shown = (data ?? []).filter((f) => f.name.toLowerCase().includes(q.trim().toLowerCase()));
 
   return (
-    <main className="screen">
+    <main className="screen baze">
       <h1 className="large-title">Baze sportive</h1>
       <label className="search">
         <Search />
         <input
           type="search"
-          placeholder="Caută o bază"
+          placeholder="Caută baza dorită"
           value={q}
           onChange={(e) => setQ(e.target.value)}
+          onFocus={() => setFocused(true)}
+          onBlur={() => setFocused(false)}
         />
       </label>
-      <div className="section-header">Bazele universității</div>
+      {!searching && <div className="section-header">Bazele universității</div>}
       <Status loading={loading && !data} error={error} onRetry={reload} />
       {shown.length > 0 && (
         <div className="list">
@@ -51,9 +56,9 @@ export function Facilities({ onOpen }: { onOpen: (f: Facility) => void }) {
         </div>
       )}
       {data && !shown.length && <p className="note">Nicio bază nu se potrivește cu „{q}”.</p>}
-      <p className="note">
-        Studenții pot rezerva intervale de la 18:00. Un interval durează 30 de minute.
-      </p>
+      {!searching && (
+        <p className="note">Studenții pot rezerva de la 18:00. Un interval durează 30 de minute.</p>
+      )}
     </main>
   );
 }

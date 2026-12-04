@@ -66,7 +66,7 @@ export function ConfirmSheet({
       }
     >
       <div className="section-header">Detalii rezervare</div>
-      <div className="list">
+      <div className="list ticket">
         <Row title="Bază" value={facility.name} />
         {facility.units.length > 1 && unit && <Row title="Teren" value={unit.name} />}
         <Row title="Zi" value={longDay(date)} />

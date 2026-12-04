@@ -36,7 +36,7 @@ export function FacilityCalendar({
   onBooked: (b: Booking) => void;
 }) {
   const { api, user } = useAuth();
-  const days = useMemo(() => Array.from({ length: 7 }, (_, i) => addDays(today(), i)), []);
+  const days = useMemo(() => Array.from({ length: 15 }, (_, i) => addDays(today(), i)), []);
   const [date, setDate] = useState(days[0]);
   const [unitId, setUnitId] = useState(facility.units[0]?.id);
   const [range, setRange] = useState<Range | null>(null);
@@ -77,7 +77,7 @@ export function FacilityCalendar({
   const short = facility.name.split(' ')[0].toLowerCase();
 
   return (
-    <div className="screen-col">
+    <div className="screen-col calendar">
       <NavBar back="Baze" title={facility.name} onBack={onBack} />
       <div className="screen with-bottom-bar">
         <DayStrip
