@@ -99,11 +99,19 @@ export function MyBookings({
                   />
                 );
                 return g.swipe ? (
-                  <SwipeRow key={b.id} action="Anulează" onAction={() => cancel(b)}>
+                  <SwipeRow
+                    key={b.id}
+                    action="Anulează"
+                    onAction={() => cancel(b)}
+                    dataCy="booking-row"
+                    actionDataCy="cancel-booking"
+                  >
                     {row}
                   </SwipeRow>
                 ) : (
-                  <div key={b.id}>{row}</div>
+                  <div key={b.id} data-cy="booking-row">
+                    {row}
+                  </div>
                 );
               })}
             </div>

@@ -108,10 +108,11 @@ export function Login() {
               required
               autoFocus
               placeholder="nume@student.usv.ro"
+              data-cy="dev-login-email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
             />
-            <button className="btn" type="submit">
+            <button className="btn" type="submit" data-cy="dev-login-submit">
               Intră în cont
             </button>
           </form>

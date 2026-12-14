@@ -38,6 +38,11 @@ npx cypress run --browser chromium       # din apps/web, daca ai chromium in loc
 
 prima data, daca lipseste binarul: `npx cypress install` din `apps/web`.
 in ci ruleaza jobul `web-e2e` pe build-ul de demo.
+
+`cypress/e2e/booking_flow.cy.ts` (E2E-01) trece prin fluxul studentului pe api-ul real: rezerva 18:00–18:30,
+anuleaza, apoi verifica regula de 18:00. are nevoie si de backend (`npm run dev` din root), pornit pe o baza
+de test, cu `NODE_ENV=development` si `admin@usm.ro` in `ADMIN_EMAILS`; fara `VITE_GOOGLE_CLIENT_ID` in web.
+isi creeaza singur baza sportiva si o sterge la final. in ci ruleaza in jobul `e2e`.
 nu folosi electronul default din cypress: acolo nu merg tranzitiile css si pica testul de anulare (swipe).
 
 pe main, workflow-ul `pages` publica demo-ul la https://ip-echipa5.github.io/PlayUSV/

@@ -25,7 +25,13 @@ function TabBar({ tab, onChange }: { tab: Tab; onChange: (t: Tab) => void }) {
   return (
     <nav className="tab-bar">
       {items.map(([t, label, icon]) => (
-        <button key={t} type="button" className={t === tab ? 'on' : ''} onClick={() => onChange(t)}>
+        <button
+          key={t}
+          type="button"
+          className={t === tab ? 'on' : ''}
+          onClick={() => onChange(t)}
+          data-cy={t === 'rezervari' ? 'tab-bookings' : undefined}
+        >
           {icon}
           <span>{label}</span>
         </button>

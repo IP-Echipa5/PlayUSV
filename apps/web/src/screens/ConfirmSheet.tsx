@@ -60,13 +60,19 @@ export function ConfirmSheet({
       title="Confirmare"
       onClose={onClose}
       footer={
-        <button type="button" className="btn" disabled={busy || over} onClick={book}>
+        <button
+          type="button"
+          className="btn"
+          disabled={busy || over}
+          onClick={book}
+          data-cy="confirm-booking"
+        >
           {busy ? 'Se rezervă…' : 'Rezervă'}
         </button>
       }
     >
       <div className="section-header">Detalii rezervare</div>
-      <div className="list ticket">
+      <div className="list ticket" data-cy="booking-summary">
         <Row title="Bază" value={facility.name} />
         {facility.units.length > 1 && unit && <Row title="Teren" value={unit.name} />}
         <Row title="Zi" value={longDay(date)} />
