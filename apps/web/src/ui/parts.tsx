@@ -61,6 +61,7 @@ export function DayStrip({
           key={d}
           type="button"
           className={d === value ? 'day on' : 'day'}
+          data-cy={`day-${d}`}
           onClick={(e) => {
             onChange(d);
             e.currentTarget.scrollIntoView({
@@ -106,19 +107,24 @@ export function SwipeRow({
   children,
   action,
   onAction,
+  dataCy,
+  actionDataCy,
 }: {
   children: ReactNode;
   action: string;
   onAction: () => void;
+  dataCy?: string;
+  actionDataCy?: string;
 }) {
   const W = 96;
   const [x, setX] = useState(0);
   const start = useRef<{ px: number; x: number; moved: boolean } | null>(null);
   return (
-    <div className="swipe">
+    <div className="swipe" data-cy={dataCy}>
       <button
         type="button"
         className="swipe-action"
+        data-cy={actionDataCy}
         style={{ width: W }}
         onClick={onAction}
         tabIndex={x ? 0 : -1}

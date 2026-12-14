@@ -51,6 +51,7 @@ export function Facilities({ onOpen }: { onOpen: (f: Facility) => void }) {
               subtitle={facilitySubtitle(f)}
               chevron
               onClick={() => onOpen(f)}
+              dataCy="facility-row"
             />
           ))}
         </div>

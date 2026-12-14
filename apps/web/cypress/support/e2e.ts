@@ -1,3 +1,5 @@
+import './commands';
+
 // ora fixa: miercuri 2 dec 2026, 12:00 la bucuresti (10:00 utc, ora de iarna).
 // demo-ul isi face datele relativ la azi, asa ca testele nu depind de cand rulezi.
 export const NOW = new Date('2026-12-02T10:00:00Z');

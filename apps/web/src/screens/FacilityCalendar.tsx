@@ -116,6 +116,7 @@ export function FacilityCalendar({
                   trailing={sel ? <Check /> : undefined}
                   disabled={!bookable(s)}
                   onClick={() => pick(i)}
+                  dataCy={`slot-${s.startTime}`}
                 />
               );
             })}
@@ -137,7 +138,13 @@ export function FacilityCalendar({
           <strong>{start ? `${start} – ${end}` : 'Alege un interval'}</strong>
           <span className="row-value">{minutes ? duration(minutes) : ''}</span>
         </div>
-        <button type="button" className="btn" disabled={!start} onClick={() => setConfirm(true)}>
+        <button
+          type="button"
+          className="btn"
+          disabled={!start}
+          onClick={() => setConfirm(true)}
+          data-cy="continue"
+        >
           Continuă
         </button>
       </div>

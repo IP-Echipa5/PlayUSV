@@ -13,6 +13,7 @@ type RowProps = {
   disabled?: boolean;
   trailing?: ReactNode;
   onClick?: () => void;
+  dataCy?: string;
 };
 
 /** Un rand dintr-o lista grupata iOS (titlu, subtitlu, valoare la dreapta, chevron). */
@@ -33,11 +34,19 @@ export function Row(p: RowProps) {
     </>
   );
   return p.onClick ? (
-    <button type="button" className={cls} onClick={p.onClick} disabled={p.disabled}>
+    <button
+      type="button"
+      className={cls}
+      onClick={p.onClick}
+      disabled={p.disabled}
+      data-cy={p.dataCy}
+    >
       {body}
     </button>
   ) : (
-    <div className={cls}>{body}</div>
+    <div className={cls} data-cy={p.dataCy}>
+      {body}
+    </div>
   );
 }
 
